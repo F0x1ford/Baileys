@@ -1,0 +1,34 @@
+name: Build and release Foxy's Baileys package
+
+on:
+  push:
+    branches:
+      - feature/newsletter-admin-invites
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Pack Baileys package
+        run: |
+          mkdir -p dist
+          cd packages/baileys
+          pnpm pack --pack-destination ../../dist
+      - name: Publish build as a GitHub release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: newsletter-admin-${{ github.sha }}
+          name: Newsletter Admin Baileys ${{ github.sha }}
+          prerelease: true
+          files: dist/baileys-7.2.4-foxys.1.tgz
