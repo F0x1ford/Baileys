@@ -226,6 +226,54 @@ export const makeNewsletterSocket = (config: SocketConfig) => {
 			return response.admin_count
 		},
 
+		/**
+		 * Create a pending admin invitation for a user.
+		 * This performs the documented WhatsApp MEX mutation; it does not promote the user immediately.
+		 */
+		newsletterCreateAdminInvite: async (jid: string, userJid: string) => {
+			return executeWMexQuery<{ id: string; invite_expiration_time?: number }>(
+				{ newsletter_id: jid, user_id: userJid },
+				QueryIds.CREATE_ADMIN_INVITE,
+				XWAPaths.xwa2_newsletter_admin_invite_create
+			)
+		},
+
+		/** Accept a pending admin invitation for this newsletter. */
+		newsletterAcceptAdminInvite: async (jid: string) => {
+			return executeWMexQuery<{ id: string }>(
+				{ newsletter_id: jid },
+				QueryIds.ACCEPT_ADMIN_INVITE,
+				XWAPaths.xwa2_newsletter_admin_invite_accept
+			)
+		},
+
+		/** Revoke the pending admin invitation for a user. */
+		newsletterRevokeAdminInvite: async (jid: string, userJid: string) => {
+			return executeWMexQuery<{ id: string }>(
+				{ newsletter_id: jid, user_id: userJid },
+				QueryIds.REVOKE_ADMIN_INVITE,
+				XWAPaths.xwa2_newsletter_admin_invite_revoke
+			)
+		},
+
+		/** Fetch the admin count and the current viewer's admin profile/settings. */
+		newsletterAdminInfo: async (jid: string) => {
+			return executeWMexQuery<{
+				id?: string
+				admin_count?: number
+				admin_profile?: {
+					id?: string
+					name?: string
+					picture?: { id?: string; direct_path?: string }
+				}
+				admin_settings?: { admin_profiles_enabled?: boolean }
+			}>(
+				{ newsletter_id: jid },
+				QueryIds.ADMIN_INFO,
+				XWAPaths.xwa2_newsletter_admin_count
+			)
+		},
+
 		newsletterChangeOwner: async (jid: string, newOwnerJid: string) => {
 			await executeWMexQuery(
 				{ newsletter_id: jid, user_id: newOwnerJid },
