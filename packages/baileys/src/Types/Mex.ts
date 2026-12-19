@@ -16,6 +16,7 @@ export enum XWAPaths {
 	xwa2_newsletter_admin_invite_create = 'xwa2_newsletter_admin_invite_create',
 	xwa2_newsletter_admin_invite_revoke = 'xwa2_newsletter_admin_invite_revoke',
 	xwa2_newsletter_admin_invite_accept = 'xwa2_newsletter_admin_invite_accept',
+	pending_admin_invites = 'xwa2_newsletter_admin',
 	xwa2_fetch_account_reachout_timelock = 'xwa2_fetch_account_reachout_timelock',
 	xwa2_message_capping_info = 'xwa2_message_capping_info',
 	xwa2_group_update_property = 'xwa2_group_update_property',
@@ -41,6 +42,8 @@ export enum QueryIds {
 	ACCEPT_ADMIN_INVITE = '9580828702035549',
 	/** WAWebMexFetchNewsletterAdminInfoJobQuery */
 	ADMIN_INFO = '26278439461859188',
+	/** WAWebMexFetchNewsletterPendingInvitesJobQuery */
+	PENDING_ADMIN_INVITES = '28049623068067370',
 	CHANGE_OWNER = '7341777602580933',
 	DEMOTE = '6551828931592903',
 	DELETE = '30062808666639665',
