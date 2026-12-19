@@ -274,6 +274,23 @@ export const makeNewsletterSocket = (config: SocketConfig) => {
 			)
 		},
 
+		/** List users whose newsletter admin invitations are still pending. */
+		newsletterPendingAdminInvites: async (jid: string) => {
+			const response = await executeWMexQuery<{
+				pending_admin_invites?: {
+					user?: { id?: string; pn?: string }
+				}[]
+			}>(
+				{ newsletter_id: jid },
+				QueryIds.PENDING_ADMIN_INVITES,
+				XWAPaths.pending_admin_invites
+			)
+			return (response?.pending_admin_invites ?? []).map(invite => ({
+				id: invite?.user?.id,
+				phoneNumber: invite?.user?.pn
+			}))
+		},
+
 		newsletterChangeOwner: async (jid: string, newOwnerJid: string) => {
 			await executeWMexQuery(
 				{ newsletter_id: jid, user_id: newOwnerJid },
