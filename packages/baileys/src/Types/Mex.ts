@@ -13,6 +13,9 @@ export enum XWAPaths {
 	xwa2_newsletter_change_owner = 'xwa2_newsletter_change_owner',
 	xwa2_newsletter_demote = 'xwa2_newsletter_demote',
 	xwa2_newsletter_delete_v2 = 'xwa2_newsletter_delete_v2',
+	xwa2_newsletter_admin_invite_create = 'xwa2_newsletter_admin_invite_create',
+	xwa2_newsletter_admin_invite_revoke = 'xwa2_newsletter_admin_invite_revoke',
+	xwa2_newsletter_admin_invite_accept = 'xwa2_newsletter_admin_invite_accept',
 	xwa2_fetch_account_reachout_timelock = 'xwa2_fetch_account_reachout_timelock',
 	xwa2_message_capping_info = 'xwa2_message_capping_info',
 	xwa2_group_update_property = 'xwa2_group_update_property',
@@ -30,6 +33,14 @@ export enum QueryIds {
 	MUTE = '29766401636284406',
 	UNMUTE = '9864994326891137',
 	ADMIN_COUNT = '7130823597031706',
+	/** WAWebMexCreateNewsletterAdminInviteJobMutation */
+	CREATE_ADMIN_INVITE = '9387141988078609',
+	/** WAWebMexRevokeNewsletterAdminInviteJobMutation */
+	REVOKE_ADMIN_INVITE = '9656078347839416',
+	/** WAWebMexAcceptNewsletterAdminInviteJobMutation */
+	ACCEPT_ADMIN_INVITE = '9580828702035549',
+	/** WAWebMexFetchNewsletterAdminInfoJobQuery */
+	ADMIN_INFO = '26278439461859188',
 	CHANGE_OWNER = '7341777602580933',
 	DEMOTE = '6551828931592903',
 	DELETE = '30062808666639665',
