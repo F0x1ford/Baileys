@@ -398,6 +398,16 @@ export type AnyRegularMessageContent = (
 	| {
 			groupInvite: GroupInviteInfo
 	  }
+	| {
+			/** Send a WhatsApp Channel admin invitation message to a user. */
+			newsletterAdminInvite: {
+				jid: string
+				name: string
+				inviteExpiration: number
+				caption?: string
+				jpegThumbnail?: Buffer
+			}
+	  }
 	| ButtonsMessageContent
 	| TemplateMessageContent
 	| ListMessageContent
