@@ -601,6 +601,14 @@ export const generateWAMessageContent = async (
 				}
 			}
 		}
+	} else if (hasNonNullishProperty(message, 'newsletterAdminInvite')) {
+		m.newsletterAdminInviteMessage = {
+			newsletterJid: message.newsletterAdminInvite.jid,
+			newsletterName: message.newsletterAdminInvite.name,
+			inviteExpiration: message.newsletterAdminInvite.inviteExpiration,
+			caption: message.newsletterAdminInvite.caption,
+			jpegThumbnail: message.newsletterAdminInvite.jpegThumbnail
+		}
 	} else if (hasNonNullishProperty(message, 'pin')) {
 		m.pinInChatMessage = {}
 		m.messageContextInfo = {}
